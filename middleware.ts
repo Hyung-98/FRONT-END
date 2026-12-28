@@ -1,4 +1,4 @@
-import { serverEnv } from '@/lib/config/env'
+import { serverEnv } from '@/lib/config/server-env'
 import { createServerClient } from '@supabase/ssr'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'

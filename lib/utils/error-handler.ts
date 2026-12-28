@@ -18,6 +18,13 @@ export interface ApiResponse<T = unknown> {
 }
 
 /**
+ * 로그인 사용자별 응답용 헤더.
+ * createSuccessResponse의 기본값(public, s-maxage)은 CDN에 공유 캐시되므로,
+ * 개인 데이터를 반환하는 GET 응답에는 반드시 이 헤더를 사용해야 한다.
+ */
+export const PRIVATE_RESPONSE_HEADERS = { 'Cache-Control': 'private, no-store' }
+
+/**
  * 성공 응답 생성
  */
 export function createSuccessResponse<T>(

@@ -1,5 +1,5 @@
-@import 'tailwindcss';
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov.min.css');
+@import 'tailwindcss';
 
 /* Reset CSS */
 html,
@@ -107,7 +107,7 @@ section {
 
 * {
   box-sizing: border-box;
-  font-family: 'Pretendard', sans-serif !important;
+  font-family: 'Pretendard GOV Variable', 'Pretendard', sans-serif !important;
 }
 
 body {

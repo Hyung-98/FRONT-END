@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import gsap from 'gsap'
 
@@ -16,14 +16,20 @@ const LoginSuccessAnimation = ({ message, onComplete }: LoginSuccessAnimationPro
   const skipHintRef = useRef<HTMLDivElement>(null)
   const [showSkipHint, setShowSkipHint] = useState(false)
   const timelineRef = useRef<gsap.core.Timeline | null>(null)
+  // 부모가 인라인 함수를 넘겨도 타임라인이 재시작되지 않도록 ref로 최신 콜백을 유지
+  const onCompleteRef = useRef(onComplete)
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete
+  }, [onComplete])
 
   // Handle skip functionality
-  const handleSkip = () => {
+  const handleSkip = useCallback(() => {
     if (timelineRef.current) {
       timelineRef.current.kill()
     }
-    onComplete()
-  }
+    onCompleteRef.current()
+  }, [])
 
   // Handle ESC key
   useEffect(() => {
@@ -35,7 +41,7 @@ const LoginSuccessAnimation = ({ message, onComplete }: LoginSuccessAnimationPro
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
+  }, [handleSkip])
 
   // Show skip hint after 0.5s
   useEffect(() => {
@@ -50,7 +56,7 @@ const LoginSuccessAnimation = ({ message, onComplete }: LoginSuccessAnimationPro
   useEffect(() => {
     const tl = gsap.timeline({
       onComplete: () => {
-        onComplete()
+        onCompleteRef.current()
       },
     })
 
@@ -101,7 +107,7 @@ const LoginSuccessAnimation = ({ message, onComplete }: LoginSuccessAnimationPro
     return () => {
       tl.kill()
     }
-  }, [onComplete])
+  }, [])
 
   // Fade in skip hint
   useEffect(() => {

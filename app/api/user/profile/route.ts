@@ -1,11 +1,15 @@
 import { createOrUpdateProfile, updateProfileDisplayName } from '@/lib/utils/auth'
 import { getSupabaseClient } from '@/lib/supabase/auth'
 import {
+  PRIVATE_RESPONSE_HEADERS,
   createErrorResponse,
   createSuccessResponse,
   createUnauthorizedResponse,
   createValidationErrorResponse,
 } from '@/lib/utils/error-handler'
+
+// 쿠키(세션) 기반 응답이므로 빌드 시 정적 렌더링을 시도하지 않음
+export const dynamic = 'force-dynamic'
 
 /**
  * 내 프로필 조회
@@ -29,18 +33,24 @@ export async function GET(request: Request) {
       .single()
 
     if (error || !data) {
-      return createSuccessResponse({
-        display_name: null,
-        avatar_url: null,
-        role: 'user',
-      })
+      return createSuccessResponse(
+        {
+          display_name: null,
+          avatar_url: null,
+          role: 'user',
+        },
+        { headers: PRIVATE_RESPONSE_HEADERS }
+      )
     }
 
-    return createSuccessResponse({
-      display_name: data.display_name ?? null,
-      avatar_url: data.avatar_url ?? null,
-      role: data.role ?? 'user',
-    })
+    return createSuccessResponse(
+      {
+        display_name: data.display_name ?? null,
+        avatar_url: data.avatar_url ?? null,
+        role: data.role ?? 'user',
+      },
+      { headers: PRIVATE_RESPONSE_HEADERS }
+    )
   } catch (error: unknown) {
     return createErrorResponse(error, {
       defaultMessage: 'Failed to get profile',

@@ -73,6 +73,7 @@ describe('GET /api/user/profile', () => {
     expect(res.status).toBe(200)
     expect(body.data.display_name).toBe('홍길동')
     expect(body.data.role).toBe('user')
+    expect(res.headers.get('Cache-Control')).toBe('private, no-store')
   })
 
   it('프로필 없을 때 → 200 + 기본값 반환', async () => {
@@ -92,6 +93,7 @@ describe('GET /api/user/profile', () => {
     expect(res.status).toBe(200)
     expect(body.data.display_name).toBeNull()
     expect(body.data.role).toBe('user')
+    expect(res.headers.get('Cache-Control')).toBe('private, no-store')
   })
 })
 

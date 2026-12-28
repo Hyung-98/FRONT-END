@@ -92,11 +92,11 @@ export default function UserSettingsPage() {
         throw new Error(json.error || '표시 이름 저장에 실패했습니다.')
       }
       setSuccess('표시 이름이 저장되었습니다. 댓글에 이 이름이 표시됩니다.')
+      router.push('/')
     } catch (err) {
       setError(err instanceof Error ? err.message : '저장에 실패했습니다.')
     } finally {
       setSaving(false)
-      router.push('/')
     }
   }
 
