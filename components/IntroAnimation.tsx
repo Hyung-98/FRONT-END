@@ -43,6 +43,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
     if (!containerRef.current || typeof window === 'undefined') return
 
     const container = containerRef.current
+    const overlay = overlayRef.current
     const width = container.clientWidth
     const height = container.clientHeight
 
@@ -167,8 +168,8 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
     })
 
     // ✅ 3초 후 완료
-    gsap.delayedCall(3, () => {
-      gsap.to(overlayRef.current, {
+    const delayedExit = gsap.delayedCall(3, () => {
+      gsap.to(overlay, {
         opacity: 0,
         duration: 1,
         ease: 'power2.inOut',
@@ -186,8 +187,10 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
         sceneRef.current.material.dispose()
         sceneRef.current.renderer.dispose()
       }
+      canvas.remove()
       window.removeEventListener('resize', handleResize)
-      gsap.killTweensOf(overlayRef.current) // ✅ GSAP 애니메이션 정리
+      delayedExit.kill()
+      gsap.killTweensOf(overlay) // ✅ GSAP 애니메이션 정리
       gsap.killTweensOf(material)
     }
   }, [])
